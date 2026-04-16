@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Photography Club</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --purple: #6d28d9;
+      --purple-dark: #5b21b6;
+      --pink: #ec4899;
+      --orange: #f97316;
+      --yellow: #facc15;
+      --blue: #06b6d4;
+      --navy: #111827;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --bg: #fff7fb;
+      --card: #ffffff;
+      --border: #f3e8ff;
+      --shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+      --radius-lg: 28px;
+      --radius-md: 22px;
+      --radius-sm: 16px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: linear-gradient(180deg, #fff7fb 0%, #f8fafc 55%, #eefcff 100%);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      background:
+        radial-gradient(circle at top left, rgba(250, 204, 21, 0.35), transparent 28%),
+        radial-gradient(circle at top right, rgba(6, 182, 212, 0.28), transparent 30%),
+        linear-gradient(135deg, #5b21b6 0%, #7c3aed 30%, #ec4899 68%, #f97316 100%);
+      color: white;
+      padding: 1rem 0 5.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      filter: blur(6px);
+    }
+
+    header::before {
+      width: 240px;
+      height: 240px;
+      top: -60px;
+      right: -70px;
+    }
+
+    header::after {
+      width: 180px;
+      height: 180px;
+      left: -50px;
+      bottom: 40px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.7rem 0 2.6rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .nav-links a {
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 2.8rem;
+      padding-top: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+      font-size: 0.96rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.9rem);
+      line-height: 1.04;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.03em;
+      max-width: 10ch;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      max-width: 620px;
+      margin-bottom: 1.9rem;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 1rem 1.55rem;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      font-size: 1rem;
+      min-height: 52px;
+      text-align: center;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--purple);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.22);
+      outline: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: white;
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(90px, 1fr));
+      gap: 0.95rem;
+      max-width: 620px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 20px;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+    }
+
+    main section {
+      padding: 5.4rem 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .section-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      background: linear-gradient(135deg, #ede9fe, #cffafe);
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.08);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.12;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .section-text {
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .about-grid,
+    .events-grid,
+    .contact-grid {
+      display: grid;
+      gap: 1.6rem;
+      margin-top: 2.3rem;
+    }
+
+    .about-grid,
+    .events-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .contact-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      height: 100%;
+    }
+
+    .card h3 {
+      margin-bottom: 0.75rem;
+      color: var(--purple);
+      font-size: 1.32rem;
+      line-height: 1.25;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .feature-icon,
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fce7f3, #ede9fe);
+      flex-shrink: 0;
+    }
+
+    .event-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20px -40px auto;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(236,72,153,0.12), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .event-date {
+      display: inline-block;
+      margin-bottom: 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 0.42rem 0.82rem;
+      border-radius: 999px;
+    }
+
+    .join-band {
+      background: linear-gradient(135deg, #111827 0%, #6d28d9 55%, #ec4899 100%);
+      color: white;
+      border-radius: 30px;
+      padding: 2.3rem;
+      margin-top: 2.8rem;
+      display: grid;
+      grid-template-columns: 1.3fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: 0 18px 40px rgba(91, 33, 182, 0.18);
+    }
+
+    .join-band p {
+      max-width: 720px;
+      color: rgba(255,255,255,0.92);
+      font-size: 1.04rem;
+    }
+
+    .contact-panel {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 0.95rem;
+      align-items: start;
+      padding: 1rem;
+      border-radius: 18px;
+      background: #faf5ff;
+      border: 1px solid #f3e8ff;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--navy);
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .contact-item span,
+    .contact-item a {
+      color: var(--muted);
+      font-size: 1rem;
+      word-break: break-word;
+    }
+
+    .contact-item a:hover {
+      color: var(--purple-dark);
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #ede9fe 0%, #cffafe 55%, #fef3c7 100%);
+      border-radius: 24px;
+      padding: 1.9rem;
+      border: 1px solid #e9d5ff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .contact-box h3 {
+      color: #4c1d95;
+      font-size: 1.45rem;
+      margin-bottom: 0.55rem;
+      line-height: 1.25;
+    }
+
+    .contact-box p {
+      color: #374151;
+      font-size: 1rem;
+    }
+
+    .quick-tags {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-top: 0.4rem;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.8);
+      color: #4c1d95;
+      border-radius: 999px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.7rem 0 2.3rem;
+      color: #6b7280;
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 950px) {
+      .hero,
+      .about-grid,
+      .events-grid,
+      .contact-grid,
+      .join-band {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        gap: 2rem;
+      }
+
+      .hero h1 {
+        max-width: none;
+      }
+
+      .hero-card img {
+        min-height: 340px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        line-height: 1.65;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 0.55rem;
+      }
+
+      .nav-links a {
+        padding: 0.4rem 0.7rem;
+      }
+
+      header {
+        padding-bottom: 3.8rem;
+      }
+
+      .hero {
+        gap: 1.6rem;
+      }
+
+      .hero h1 {
+        font-size: 2.45rem;
+      }
+
+      .hero p,
+      .section-text,
+      .join-band p,
+      .card p,
+      .contact-box p,
+      .contact-item span,
+      .contact-item a {
+        font-size: 1rem;
+      }
+
+      .hero-stats,
+      .photo-grid,
+      .about-grid,
+      .events-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        gap: 0.75rem;
+      }
+
+      .stat {
+        padding: 0.95rem;
+      }
+
+      main section {
+        padding: 4rem 0;
+      }
+
+      .hero-card,
+      .card,
+      .contact-box,
+      .join-band {
+        padding: 1.35rem;
+      }
+
+      .hero-card img {
+        min-height: 260px;
+      }
+
+      .btn {
+        width: 100%;
+        min-height: 54px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .section-icon,
+      .feature-icon,
+      .contact-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">📸 Lens & Light Club</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#events">Events</a>
+          <a href="#join">Join Us</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <div>
+          <div class="eyebrow">For first-year students who love creativity, friends, and fun</div>
+          <h1>See Campus in a New Way Through Photography</h1>
+          <p>
+            Join a colorful student club where you can take photos, learn editing, join photo walks,
+            and meet new people from across the university. No experience needed. Just bring your interest and curiosity.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="javascript:void(0)" onclick="openJoinModal()">✨ Join Us</a>
+            <a class="btn btn-secondary" href="#events">📅 View Events</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>🎉 Weekly</strong>
+              Meetups
+            </div>
+            <div class="stat">
+              <strong>📷 All Levels</strong>
+              Welcome
+            </div>
+            <div class="stat">
+              <strong>🌟 Real Projects</strong>
+              & Showcases
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" alt="Happy university students on campus" style="width:100%; height:100%; min-height:420px; object-fit:cover; border-radius:24px; display:block; box-shadow:0 18px 40px rgba(0,0,0,0.18);">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-icon">🌈</div>
+          <h2 class="section-title">About Us</h2>
+        </div>
+        <p class="section-text">
+          We are a friendly university photography club for students who want to explore campus life through images.
+          You can use a phone or camera, learn with others, and take part in simple but exciting creative activities.
+          The layout of our club activities is easy to follow: learn, practice, share, and grow.
+        </p>
+
+        <div class="about-grid">
+          <div class="card">
+            <div class="feature-icon">🎓</div>
+            <h3>Learn Step by Step</h3>
+            <p>Build confidence with clear workshops on composition, light, editing, and visual storytelling.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">🤝</div>
+            <h3>Meet New Friends</h3>
+            <p>Work with other first-year students, share ideas, and enjoy a welcoming creative community.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">🚀</div>
+            <h3>Show Your Work</h3>
+            <p>Join photo challenges, create projects, and present your images in club showcases and exhibitions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-icon">📅</div>
+          <h2 class="section-title">Upcoming Events</h2>
+        </div>
+        <p class="section-text">
+          Our event plan is simple and clear. Join a walk, learn a skill, then share your work. Each activity is designed to help new students feel included and engaged.
+        </p>
+
+        <div class="events-grid">
+          <div class="card event-card">
+            <div class="event-date">April 20</div>
+            <h3>Golden Hour Photo Walk</h3>
+            <p>Explore campus during sunset and practice framing, angles, and natural light with other members.</p>
+          </div>
+          <div class="card event-card">
+            <div class="event-date">April 27</div>
+            <h3>Editing Basics Workshop</h3>
+            <p>Learn easy editing methods for contrast, cropping, color balance, and image selection.</p>
+          </div>
+          <div class="card event-card">
+            <div class="event-date">May 4</div>
+            <h3>Student Photo Showcase</h3>
+            <p>Display your best images, explain your ideas, and receive feedback in a supportive club event.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="join">
+      <div class="container">
+        <div class="join-band">
+          <div>
+            <div class="section-heading" style="margin-bottom: 0.6rem;">
+              <div class="section-icon" style="background: rgba(255,255,255,0.18); color: white;">✨</div>
+              <h2 class="section-title" style="color: white;">Join the Club This Semester</h2>
+            </div>
+            <p>
+              Whether you love portraits, events, street photography, or just taking fun photos with friends,
+              this is a great place to begin. It is creative, social, and easy to join.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="javascript:void(0)" onclick="openJoinModal()">💌 Join Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-icon">📬</div>
+          <h2 class="section-title">Contact</h2>
+        </div>
+        <p class="section-text">
+          Want to join, ask a question, or visit a meeting? Here is the easiest way to reach us.
+        </p>
+
+        <div class="contact-grid">
+          <div class="card contact-panel">
+            <div class="contact-item">
+              <div class="contact-icon">📧</div>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:yi.meng@xjtlu.edu.cn">yi.meng@xjtlu.edu.cn</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">📱</div>
+              <div>
+                <strong>Instagram</strong>
+                <a href="https://instagram.com/yi.meng@xjtluclub" target="_blank" rel="noopener noreferrer">yi.meng@xjtluclub</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <strong>Location</strong>
+                <span>Student Center Room 204</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">🕕</div>
+              <div>
+                <strong>Meeting Time</strong>
+                <span>Every Wednesday 6:00 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div>
+              <h3>Why First-Year Students Like It</h3>
+              <p>
+                The club gives you a simple way to meet people, join activities, and build confidence through creative work.
+                You do not need advanced skills to start.
+              </p>
+            </div>
+
+            <div class="quick-tags">
+              <div class="tag">Friendly community</div>
+              <div class="tag">Beginner-friendly</div>
+              <div class="tag">Fun events</div>
+              <div class="tag">Creative portfolio</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Lens & Light Club. Ready for export and publishing.</p>
+    </div>
+  </footer>
+  <div id="joinModal" style="position:fixed; inset:0; background:rgba(17,24,39,0.65); display:none; align-items:center; justify-content:center; padding:20px; z-index:9999;">
+    <div style="background:#ffffff; width:min(620px,100%); border-radius:24px; padding:28px; max-height:90vh; overflow:auto; box-shadow:0 24px 60px rgba(0,0,0,0.22);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px;">
+        <h2 style="font-size:2rem; color:#111827;">Join Lens & Light Club</h2>
+        <button onclick="closeJoinModal()" style="border:none; background:#f3f4f6; width:42px; height:42px; border-radius:50%; cursor:pointer; font-size:20px;">✕</button>
+      </div>
+      <p style="color:#4b5563; margin-bottom:18px;">Complete the form below to sign up.</p>
+
+      <form onsubmit="submitJoinForm(event)" style="display:grid; gap:14px;">
+        <input type="text" placeholder="Full Name" required style="padding:14px; border:1px solid #d1d5db; border-radius:14px; font-size:16px;">
+        <input type="text" placeholder="Student ID" required style="padding:14px; border:1px solid #d1d5db; border-radius:14px; font-size:16px;">
+        <input type="email" placeholder="Email Address" required style="padding:14px; border:1px solid #d1d5db; border-radius:14px; font-size:16px;">
+        <input type="text" placeholder="Major" style="padding:14px; border:1px solid #d1d5db; border-radius:14px; font-size:16px;">
+        <select style="padding:14px; border:1px solid #d1d5db; border-radius:14px; font-size:16px;">
+          <option>Year of Study</option>
+          <option>Year 1</option>
+          <option>Year 2</option>
+          <option>Year 3</option>
+          <option>Year 4</option>
+        </select>
+        <textarea placeholder="Why do you want to join?" style="padding:14px; border:1px solid #d1d5db; border-radius:14px; font-size:16px; min-height:120px;"></textarea>
+        <button type="submit" style="background:#6d28d9; color:white; border:none; padding:15px; border-radius:999px; font-size:16px; font-weight:700; cursor:pointer;">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openJoinModal() {
+      document.getElementById('joinModal').style.display = 'flex';
+    }
+    function closeJoinModal() {
+      document.getElementById('joinModal').style.display = 'none';
+    }
+    function submitJoinForm(event) {
+      event.preventDefault();
+      const inputs = event.target.querySelectorAll('input, select, textarea');
+      const fullName = inputs[0].value;
+      const studentId = inputs[1].value;
+      const email = inputs[2].value;
+      const major = inputs[3].value;
+      const year = inputs[4].value;
+      const reason = inputs[5].value;
+
+      const subject = encodeURIComponent('Photography Club Sign Up');
+      const body = encodeURIComponent(
+        'Full Name: ' + fullName + '\n' +
+        'Student ID: ' + studentId + '\n' +
+        'Email: ' + email + '\n' +
+        'Major: ' + major + '\n' +
+        'Year of Study: ' + year + '\n' +
+        'Why Join: ' + reason
+      );
+
+      window.location.href = 'mailto:yi.meng@xjtlu.edu.cn?subject=' + subject + '&body=' + body;
+      closeJoinModal();
+    }
+  </script>
+</body>
+</html>
